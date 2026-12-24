@@ -1,0 +1,5 @@
+none         instr=808   BRA=26   LDG=128  LDG.128=0    STG=32   STG.128=0    predicated=74   Used 145 registers
+splat        instr=744   BRA=5    LDG=128  LDG.128=0    STG=32   STG.128=0    predicated=53   Used 156 registers
+memref       instr=760   BRA=26   LDG=68   LDG.128=38   STG=26   STG.128=2    predicated=92   Used 163 registers
+both         instr=624   BRA=5    LDG=32   LDG.128=32   STG=8    STG.128=8    predicated=17   Used 146 registers
+use-vector-alignment   instr=624   BRA=5    LDG=32   LDG.128=32   STG=8    STG.128=8    predicated=17   Used 146 registers

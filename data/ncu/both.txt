@@ -1,0 +1,82 @@
+==PROF== Connected to process (bench_linalg)
+==PROF== Profiling "matmul_kernel": 0%....50%....100% - 13 passes
+device: NVIDIA H100 80GB HBM3  M=4096 K=512 N=256 reps=2
+CSV,a,both.ptx,1,4096,2,0.32067,0.18931,0.25499,0.09289,1,0.00e+00
+CSV,b,both.ptx,1,4096,2,0.20755,0.18931,0.19843,0.01290,1,0.00e+00
+CSV,b,both.ptx,2,4096,2,0.20189,0.19245,0.19717,0.00668,1,0.00e+00
+CSV,a,both.ptx,2,4096,2,0.20298,0.18528,0.19413,0.01251,1,0.00e+00
+a: median 0.3207 / 0.2030 ms correct=1/1 | b: median 0.2076 / 0.2019 ms correct=1/1
+==PROF== Disconnected from process
+bench_linalg
+  matmul_kernel (257, 1, 1)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 9.0
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ----------- ------------
+    Metric Name             Metric Unit Metric Value
+    ----------------------- ----------- ------------
+    DRAM Frequency                  Ghz         2.62
+    SM Frequency                    Ghz         1.60
+    Elapsed Cycles                cycle       211834
+    Memory Throughput                 %        81.70
+    DRAM Throughput                   %         2.96
+    Duration                         us       132.10
+    L1/TEX Cache Throughput           %        76.33
+    L2 Cache Throughput               %        81.70
+    SM Active Cycles              cycle    194717.31
+    Compute (SM) Throughput           %        33.37
+    ----------------------- ----------- ------------
+
+    INF   This workload is utilizing greater than 80.0% of the available compute or memory performance of the device.   
+          To further improve performance, work will likely need to be shifted from the most utilized to another unit.   
+          Start by analyzing L2 in the Memory Workload Analysis section.                                                
+
+    Section: Memory Workload Analysis
+    -------------------------------------- ----------- ------------
+    Metric Name                            Metric Unit Metric Value
+    -------------------------------------- ----------- ------------
+    Local Memory Spilling Requests                                0
+    Local Memory Spilling Request Overhead           %      no data
+    Memory Throughput                          Gbyte/s        99.33
+    Mem Busy                                         %        70.25
+    Max Bandwidth                                    %        81.70
+    L1/TEX Hit Rate                                  %        92.29
+    L2 Persisting Size                           Mbyte         9.83
+    L2 Compression Success Rate                      %            0
+    L2 Compression Ratio                             %            0
+    L2 Compression Input Sectors                sector     12012803
+    L2 Hit Rate                                      %        97.32
+    Mem Pipes Busy                                   %         8.93
+    -------------------------------------- ----------- ------------
+
+    Section: Instruction Statistics
+    ---------------------------------------- ----------- ------------
+    Metric Name                              Metric Unit Metric Value
+    ---------------------------------------- ----------- ------------
+    Avg. Executed Instructions Per Scheduler        inst     70582.40
+    Executed Instructions                           inst     37267508
+    Avg. Issued Instructions Per Scheduler          inst     70592.10
+    Issued Instructions                             inst     37272628
+    ---------------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 50%                                                                                       
+          This kernel executes 0 fused and 33554432 non-fused FP32 instructions. By converting pairs of non-fused       
+          instructions to their fused (https://docs.nvidia.com/cuda/floating-point/#cuda-and-floating-point),           
+          higher-throughput equivalent, the achieved FP32 performance could be increased by up to 50% (relative to its  
+          current performance).                                                                                         
+
+    Section: Source Counters
+    ------------------------- ----------- ------------
+    Metric Name               Metric Unit Metric Value
+    ------------------------- ----------- ------------
+    Branch Instructions Ratio           %         0.01
+    Branch Instructions              inst       460804
+    Branch Efficiency                   %          100
+    Avg. Divergent Branches      branches            0
+    ------------------------- ----------- ------------
+
+    OPT   Est. Speedup: 47.73%                                                                                          
+          This kernel has uncoalesced global accesses resulting in a total of 31490048 excessive sectors (50% of the    
+          total 63504384 sectors). Check the L2 Theoretical Sectors Global Excessive table for the primary source       
+          locations. The CUDA Programming Guide                                                                         
+          (https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#device-memory-accesses) has additional      
+          information on reducing uncoalesced device memory accesses.                                                   
+
